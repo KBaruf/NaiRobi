@@ -39,6 +39,5 @@ export const services = [
   },
 ];
 
-export const products_url = 'https://course-api.com/react-store-products';
-
-export const single_product_url = `https://course-api.com/react-store-single-product?id=`;
+export const products_url = `${process.env.NEXT_PUBLIC_API_URL}/product`;
+export const single_product_url = `${process.env.NEXT_PUBLIC_API_URL}/product/`;

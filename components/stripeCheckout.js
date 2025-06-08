@@ -4,7 +4,7 @@ import { Elements } from '@stripe/react-stripe-js';
 import { useCartContext } from '../context/cart_context';
 import CheckoutForm from './checkoutForm';
 
-const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY);
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY);
 
 function StripeCheckout() {
   const [clientSecret, setClientSecret] = React.useState('');

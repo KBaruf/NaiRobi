@@ -1,5 +1,6 @@
 import { hashPassword } from '../../lib/auth';
 import { connectToDatabase } from '../../lib/db';
+import { initCors } from '../../utils/init-middleware';
 
 async function clientHandler(req, res) {
   //   connect to magoDb
@@ -43,4 +44,4 @@ async function clientHandler(req, res) {
   res.status(201).json({ message: 'Account Created!' });
   client.close();
 }
-export default clientHandler;
+export default initCors(clientHandler);
