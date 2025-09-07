@@ -16,8 +16,17 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Environment variables must be present at build time
-# https://nextjs.org/docs/basic-features/environment-variables
+# Set ARGs for runtime environment variables
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_STRIPE_PUBLIC_KEY
+ARG NEXT_PUBLIC_EXTERNAL_PRODUCTS_API_URL
+ARG NEXT_PUBLIC_EXTERNAL_SINGLE_PRODUCT_API_URL
+
+# Set environment variables for runtime
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+ENV NEXT_PUBLIC_STRIPE_PUBLIC_KEY=${NEXT_PUBLIC_STRIPE_PUBLIC_KEY}
+ENV NEXT_PUBLIC_EXTERNAL_PRODUCTS_API_URL=${NEXT_PUBLIC_EXTERNAL_PRODUCTS_API_URL}
+ENV NEXT_PUBLIC_EXTERNAL_SINGLE_PRODUCT_API_URL=${NEXT_PUBLIC_EXTERNAL_SINGLE_PRODUCT_API_URL}
 ENV NODE_ENV=production
 
 # Build the application
