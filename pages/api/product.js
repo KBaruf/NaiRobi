@@ -6,7 +6,7 @@ async function productsHandler(req, res) {
   }
 
   try {
-    const response = await fetch(process.env.EXTERNAL_PRODUCTS_API_URL);
+    const response = await fetch(process.env.NEXT_PUBLIC_EXTERNAL_PRODUCTS_API_URL);
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }

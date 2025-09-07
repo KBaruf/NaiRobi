@@ -1,0 +1,37 @@
+# Exclude development and source control files
+.git
+.github
+.gitignore
+.vscode
+README.md
+tatus
+
+# Exclude node modules and build caches
+node_modules
+.next
+out
+.cache
+dist
+build
+coverage
+
+# Exclude environment files
+.env*
+!.env.example
+
+# Exclude Docker files
+Dockerfile
+.dockerignore
+
+# Exclude logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Exclude development specific files
+**/.DS_Store
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local

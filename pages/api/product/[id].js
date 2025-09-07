@@ -12,7 +12,7 @@ async function singleProductHandler(req, res) {
   }
 
   try {
-    const response = await fetch(`${process.env.EXTERNAL_SINGLE_PRODUCT_API_URL}?id=${id}`);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_EXTERNAL_SINGLE_PRODUCT_API_URL}?id=${id}`);
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
